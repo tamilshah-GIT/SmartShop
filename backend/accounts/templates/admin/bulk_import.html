@@ -1,0 +1,55 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Bulk Import Products - Django Administration{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <!-- <h1>Bulk Import Products</h1> -->
+    
+    <p>Upload a CSV file to bulk import or update products.</p>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <fieldset class="module">
+            <h2>CSV File Upload</h2>
+            <div class="form-row">
+                <label for="csv_file">Select CSV File:</label>
+                <input type="file" id="csv_file" name="csv_file" accept=".csv" required>
+            </div>
+        </fieldset>
+
+        <fieldset class="module">
+            <h2>CSV Format Requirements</h2>
+            <p>Your CSV file must have these columns:</p>
+            <ul>
+                <li><strong>name</strong> (required) - Product name</li>
+                <li><strong>price</strong> (required) - Product price (numeric)</li>
+                <li><strong>description</strong> (required) - Product description</li>
+                <li><strong>category</strong> (optional) - Category name</li>
+                <li><strong>image_url</strong> (optional) - Image URL</li>
+            </ul>
+            <p>Example CSV:</p>
+            <pre>name,price,description,category,image_url
+Laptop,999.99,High performance laptop,Electronics,https://example.com/laptop.jpg
+Phone,699.99,Smartphone,Electronics,https://example.com/phone.jpg</pre>
+        </fieldset>
+
+        <div class="submit-row">
+            <button type="submit" class="default"><a href="{% url 'admin:accounts_product_changelist' %}" ></a>Import Products</button>
+            <a href="{% url 'admin:accounts_product_changelist' %}" class="button">Cancel</a>
+        </div>
+    </form>
+
+    <style>
+        .module { background: #052d43; border: 1px solid #ddd; margin: 20px 0; padding: 20px; }
+        .form-row { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="file"] { padding: 5px; }
+        pre { background: #29536a; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .submit-row { margin: 20px 0; }
+        .button { padding: 8px 15px; margin-right: 10px; text-decoration: none; background: #417690; color: white; border-radius: 3px; }
+    </style>
+</div>
+{% endblock %}
